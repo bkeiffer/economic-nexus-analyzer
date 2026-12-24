@@ -59,6 +59,11 @@
     .header-nav a { color: #F4EFE6; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
     .header-nav a:hover { background: rgba(244,239,230,.12); color: #fff; }
     .header-nav a.nav-pro { background: #C9A227; color: #14213D; }
+    .header-nav a:focus-visible, .footer-guides-nav a:focus-visible { outline: 3px solid #E2C46A; outline-offset: 2px; }
+    .footer-guides-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(244,239,230,.2); }
+    .footer-guides-nav .footer-guides-label { color: #F4EFE6; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-guides-nav a { color: #E2C46A; font-weight: 600; text-underline-offset: 3px; padding: 4px 0; }
+    .footer-guides-nav a:hover { color: #fff; }
 
     .hero { position: relative; padding: 46px 0 32px; border-bottom: 1px solid var(--rule); background:
       linear-gradient(rgba(20,33,61,.045) 1px, transparent 1px) 0 0 / 28px 28px,
@@ -287,6 +292,7 @@
         <a href="#results">State map</a>
         <a href="#export">Export</a>
         <a href="#reference">Thresholds</a>
+        <a href="/guides/">Guides</a>
         <a href="#pro" class="nav-pro">Pro Pack</a>
       </nav>
     </div>
@@ -578,6 +584,12 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides-nav" aria-label="Economic nexus guides">
+        <span class="footer-guides-label">Guides</span>
+        <a href="/guides/">All Guides</a>
+        <a href="/guides/sales-tax-economic-nexus-thresholds-by-state/">Nexus Thresholds by State</a>
+        <a href="/guides/how-to-check-shopify-amazon-nexus-from-csv/">Shopify &amp; Amazon CSV Nexus Check</a>
+      </nav>
       <p><strong>Private by design:</strong> Your order files and sales totals stay 100% in your browser; page views use cookieless Cloudflare Web Analytics and Google Fonts.</p>
       <p><strong>Informational only — not tax or legal advice:</strong> This analyzer is a screening and record-keeping aid. It does not determine your tax obligations, register you, or file returns. State economic nexus thresholds, measurement periods, and marketplace rules change; verify each state with its Department of Revenue or a qualified CPA before registering, collecting, or deregistering.</p>
       <p><strong>Independent:</strong> Mapline Ops is not affiliated with, endorsed by, or sponsored by Shopify, Amazon, Stripe, WooCommerce, Automattic, Avalara, TaxJar, Vertex, or any state Department of Revenue. All product names are trademarks of their respective owners.</p>

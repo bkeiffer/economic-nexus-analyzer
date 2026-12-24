@@ -38,6 +38,12 @@ No sign-up and no backend. Your order files and sales totals are processed only 
 
 <img src="docs/mobile.png" alt="Sales Tax Economic Nexus CSV Analyzer on a mobile phone" width="320">
 
+## Guides
+
+- [All guides](guides/index.html)
+- [Sales Tax Economic Nexus Thresholds by State](guides/sales-tax-economic-nexus-thresholds-by-state/index.html)
+- [How to Check Shopify and Amazon Sales for Economic Nexus from CSV](guides/how-to-check-shopify-amazon-nexus-from-csv/index.html)
+
 ## Run locally
 
 ~~~bash
@@ -52,6 +58,7 @@ python3 -m http.server 8000
 ├── index.html    # App markup, styles, and logic (single file, no build step)
 ├── sample/       # Downloadable sample order CSV
 ├── robots.txt
+├── guides/         # Guides hub and 2 SEO guides
 ├── sitemap.xml
 ├── docs/         # Screenshots used in this README
 ├── LICENSE

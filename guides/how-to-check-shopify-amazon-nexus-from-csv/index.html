@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Check Shopify &amp; Amazon Sales for Economic Nexus from CSV | Mapline Ops</title>
+  <meta name="description" content="Step-by-step: export Shopify orders and Amazon order reports as CSV, combine them with Stripe or WooCommerce exports, map date, ship-to state, amount, and marketplace columns, choose a lookback window, and review state-by-state economic nexus progress. Informational only, not tax advice.">
+  <link rel="canonical" href="https://maplineops-nexus-analyzer.pages.dev/guides/how-to-check-shopify-amazon-nexus-from-csv/">
+  <meta property="og:title" content="How to Check Shopify &amp; Amazon Sales for Economic Nexus from CSV | Mapline Ops">
+  <meta property="og:description" content="Step-by-step: export Shopify orders and Amazon order reports as CSV, combine them with Stripe or WooCommerce exports, map date, ship-to state, amount, and marketplace columns, choose a lookback window, and review state-by-state economic nexus progress. Informational only, not tax advice.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://maplineops-nexus-analyzer.pages.dev/guides/how-to-check-shopify-amazon-nexus-from-csv/">
+  <meta property="og:site_name" content="Mapline Ops">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%2314213D'/%3E%3Cpath d='M12 3a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6z' fill='none' stroke='%23F4EFE6' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='9' r='2.2' fill='%23C9A227'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/guides/guides.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Check Shopify and Amazon Sales for Economic Nexus from CSV Exports","description":"Step-by-step: export Shopify orders and Amazon order reports as CSV, combine them with Stripe or WooCommerce exports, map date, ship-to state, amount, and marketplace columns, choose a lookback window, and review state-by-state economic nexus progress. Informational only, not tax advice.","url":"https://maplineops-nexus-analyzer.pages.dev/guides/how-to-check-shopify-amazon-nexus-from-csv/","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","author":{"@type":"Organization","name":"Mapline Ops"},"publisher":{"@type":"Organization","name":"Mapline Ops","url":"https://maplineops-nexus-analyzer.pages.dev/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://maplineops-nexus-analyzer.pages.dev/guides/how-to-check-shopify-amazon-nexus-from-csv/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I check Shopify and Amazon sales together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Load each export into the analyzer one after another; the files are combined, and each order is grouped by its ship-to state."}},{"@type":"Question","name":"Why does my Shopify export have several rows per order?","acceptedAnswer":{"@type":"Answer","text":"Shopify lists one row per line item. Rows that share an order ID belong to the same order, and the analyzer counts them as one transaction."}},{"@type":"Question","name":"Are my order files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. CSV files are read and analyzed by JavaScript inside your browser and are never sent anywhere."}},{"@type":"Question","name":"Should Amazon sales be included in a nexus check?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the data and mark them as marketplace sales. Most states exclude marketplace-facilitated sales from a seller's own threshold, but some count them, so compare results with the exclusion on and off."}},{"@type":"Question","name":"Does this tell me whether I must register?","acceptedAnswer":{"@type":"Answer","text":"No. It is a screening aid, not tax or legal advice. Confirm each flagged state with its Department of Revenue or a qualified CPA."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sales Tax Economic Nexus CSV Analyzer","item":"https://maplineops-nexus-analyzer.pages.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://maplineops-nexus-analyzer.pages.dev/guides/"},{"@type":"ListItem","position":3,"name":"Shopify &amp; Amazon CSV Nexus Check","item":"https://maplineops-nexus-analyzer.pages.dev/guides/how-to-check-shopify-amazon-nexus-from-csv/"}]}</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#14213D"/><path d="M12 3a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6z" fill="none" stroke="#F4EFE6" stroke-width="1.5"/><circle cx="12" cy="9" r="2.2" fill="#C9A227"/></svg></span>
+        <span class="brand-name">Mapline Ops</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-product">Economic Nexus Analyzer</span>
+      </a>
+      <div class="topbar-right">
+        <div class="nav-links">
+          <a class="nav-link" href="/">Nexus Analyzer</a>
+          <a class="nav-link is-active" href="/guides/" aria-current="true">Guides</a>
+        </div>
+        <div class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>Sales data stays in your browser</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="guide-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Sales Tax Economic Nexus CSV Analyzer</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Shopify &amp; Amazon CSV Nexus Check</span>
+    </nav>
+
+    <div class="article-layout">
+      <article class="article-card">
+        <header class="article-header">
+          <div class="eyebrow">Step-by-step CSV walkthrough</div>
+          <h1>How to Check Shopify and Amazon Sales for Economic Nexus from CSV Exports</h1>
+          <p class="article-lead">If you sell through your own Shopify store and on Amazon, your sales are split across exports that use different column names, date formats, and order layouts. A nexus check needs all of them together, grouped by the state each order shipped to. This walkthrough shows how to export each channel, combine the files, handle marketplace orders, and read the state-by-state results. It is general information for reviewing your own records, not tax or legal advice.</p>
+          <div class="article-meta">
+            <span>Updated Dec 24, 2026</span>
+            <span>8 min read</span>
+            <span>Shopify, Amazon &amp; multi-channel</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <h2 id="gather">Step 1: Gather Every Channel</h2>
+          <p>Economic nexus is measured on your sales into a state, so a check that leaves out a channel can understate a state. Before you export, list every place orders come from:</p>
+          <ul class="checklist">
+            <li>Your own online store, such as Shopify or WooCommerce.</li>
+            <li>Marketplaces, such as Amazon, Etsy, eBay, Walmart Marketplace, or TikTok Shop.</li>
+            <li>Payment links, invoices, and checkout pages, such as Stripe.</li>
+            <li>Wholesale, phone, or manual orders recorded in a spreadsheet or accounting system.</li>
+          </ul>
+          <p>Include the full period you need. For a year-end review, that usually means at least the prior calendar year through the review date, so you can test both calendar-year and trailing 12-month rules.</p>
+
+          <h2 id="shopify">Step 2: Export Shopify Orders</h2>
+          <p>In Shopify admin, open <strong>Orders</strong>, choose <strong>Export</strong>, and pick the date range and CSV format. The orders export lists one row per line item, so a three-item order appears on three rows. Only the first row of an order carries the order totals; continuation rows leave them blank. A nexus check should count that order once, which is why matching rows by order ID matters.</p>
+          <p>Useful columns include <span class="mono">Name</span> (the order number), <span class="mono">Created at</span> or <span class="mono">Paid at</span>, <span class="mono">Financial Status</span>, <span class="mono">Subtotal</span>, and <span class="mono">Shipping Province</span>. Orders that were cancelled, voided, or refunded should be handled consistently; refunds reduce sales but are not new transactions.</p>
+
+          <h2 id="amazon">Step 3: Export Amazon Orders</h2>
+          <p>In Seller Central, order reports are available under <strong>Reports</strong>, then <strong>Fulfillment</strong> (or the equivalent orders report for your account). Amazon's flat-file order reports typically include <span class="mono">amazon-order-id</span>, <span class="mono">purchase-date</span>, <span class="mono">ship-state</span>, <span class="mono">item-price</span>, <span class="mono">order-status</span>, and <span class="mono">sales-channel</span>, and they are often tab-separated rather than comma-separated. Report names and menus change, so use whichever order report gives you the order date, ship-to state, and item price.</p>
+          <p>Amazon collects and remits sales tax as a marketplace facilitator in states with marketplace laws, but that does not always settle whether those sales count toward <em>your</em> threshold. Keep Amazon orders in the data and mark them as marketplace sales so you can test both ways.</p>
+          <pre class="csv-block" tabindex="0" role="region" aria-label="Example combined multi-channel order CSV">Order Date,Order ID,Ship-To State,Order Subtotal,Marketplace Facilitator,Sales Channel
+2025-01-01,#1001,CA,633.60,yes,Etsy
+2025-01-01,#1002,CA,801.19,no,Shopify
+2025-01-02,111-2345678-0000001,TX,42.15,yes,Amazon
+2025-01-02,#1003,OH,118.00,no,Stripe</pre>
+          <p>The rows above come from the fictional sample store included with the analyzer (<a href="/sample/sample-orders-multichannel.csv">download the sample CSV</a>).</p>
+
+          <h2 id="combine">Step 4: Combine the Files and Map Columns</h2>
+          <p>You can combine channels by hand in a spreadsheet, or load each export as it is. The free <a href="/">Sales Tax Economic Nexus CSV Analyzer</a> accepts several files one after another and combines them. It recognizes common Shopify, Amazon, Stripe, and WooCommerce layouts and lets you confirm or change the mapping before import:</p>
+          <ul>
+            <li><strong>Order date</strong> and <strong>ship-to state</strong> (required).</li>
+            <li><strong>Order subtotal / amount</strong> (required). Amounts are used as exported.</li>
+            <li><strong>Marketplace-facilitator flag</strong>, with values such as yes/no, true/false, or 1/0.</li>
+            <li><strong>Sales channel</strong>, used to spot marketplace orders when there is no flag column.</li>
+            <li><strong>Order ID</strong>, so rows that share an order ID count as one transaction.</li>
+            <li><strong>Ship-to country</strong> and <strong>order status</strong>, so non-US, cancelled, voided, and failed orders are skipped and listed.</li>
+          </ul>
+          <p>Check the date format if your exports mix Month/Day/Year and Day/Month/Year. The analyzer auto-detects the format, and you can override it.</p>
+
+          <h2 id="market">Step 5: Handle Marketplace Orders</h2>
+          <p>Most states leave marketplace-facilitated sales out of a seller's own threshold, but some count them; North Carolina counts marketplace sales. Run the review twice: once with marketplace orders included and once with them excluded. If a state is near its threshold, the difference tells you whether the marketplace question matters for that state.</p>
+          <p>If an Amazon or Etsy export has no marketplace flag, you can mark every order in that file as a marketplace-facilitator sale, or let the sales channel identify Amazon, Etsy, eBay, Walmart Marketplace, and TikTok Shop orders.</p>
+
+          <h2 id="window">Step 6: Choose the Lookback Window</h2>
+          <p>Set the review date to December 31 for a year-end review, then run each window that applies:</p>
+          <ul>
+            <li><strong>Current calendar year</strong> and <strong>prior calendar year</strong> for the many states that measure the current or previous calendar year.</li>
+            <li><strong>Trailing 12 months</strong> as the closer match for states that use rolling or prior 12-month periods, such as Illinois, Mississippi, Tennessee, Texas, and Pennsylvania.</li>
+          </ul>
+          <p>See the <a href="/guides/sales-tax-economic-nexus-thresholds-by-state/">state-by-state threshold reference</a> for each state's measurement period.</p>
+
+          <h2 id="read">Step 7: Read the State-by-State Results</h2>
+          <p>The analyzer shows a tile map and a sortable table for all 45 sales-tax states plus DC, and labels Alaska, Delaware, Montana, New Hampshire, and Oregon as having no state sales tax. Each state gets a status:</p>
+          <ul>
+            <li><strong>Crossed</strong>: at or above 100% of the threshold.</li>
+            <li><strong>Approaching</strong>: 75% to just under 100%.</li>
+            <li><strong>Monitoring</strong>: below 75%.</li>
+          </ul>
+          <p>Open a state's detail to see its threshold rule, measurement period, sales and orders in the window, and the split between direct and marketplace sales. Sales-only states use the sales percentage. "Either" states use the higher of the sales and order percentages. "Both" states (Connecticut and New York) use the lower of the two.</p>
+
+          <h2 id="save">Step 8: Save the Summary for Your Records or CPA</h2>
+          <p>Export the state-by-state summary as CSV or JSON for your year-end file. The export records the review date, lookback window, and marketplace setting, and includes each state's sales, orders, marketplace sales, threshold rule, progress, and status. Keep one export per window and marketplace setting so you can show how you reached each conclusion.</p>
+
+          <h2 id="mistakes">Common Mistakes</h2>
+          <ul>
+            <li>Checking only Shopify and forgetting Amazon, Etsy, or Stripe orders.</li>
+            <li>Counting each Shopify line-item row as a separate order in transaction-test states.</li>
+            <li>Using bill-to state instead of ship-to state.</li>
+            <li>Running only one calendar year when a state measures the previous year or a rolling 12 months.</li>
+            <li>Assuming marketplace sales never count, or always count.</li>
+            <li>Ignoring physical presence, such as inventory stored in a marketplace fulfillment center.</li>
+          </ul>
+
+          <h2 id="faq">Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Can I check Shopify and Amazon sales together?</summary>
+              <div class="faq-answer"><p>Yes. Load each export into the analyzer one after another; the files are combined, and each order is grouped by its ship-to state.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Why does my Shopify export have several rows per order?</summary>
+              <div class="faq-answer"><p>Shopify lists one row per line item. Rows that share an order ID belong to the same order, and the analyzer counts them as one transaction.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Are my order files uploaded?</summary>
+              <div class="faq-answer"><p>No. CSV files are read and analyzed by JavaScript inside your browser and are never sent anywhere.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Should Amazon sales be included in a nexus check?</summary>
+              <div class="faq-answer"><p>Keep them in the data and mark them as marketplace sales. Most states exclude marketplace-facilitated sales from a seller's own threshold, but some count them, so compare results with the exclusion on and off.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Does this tell me whether I must register?</summary>
+              <div class="faq-answer"><p>No. It is a screening aid, not tax or legal advice. Confirm each flagged state with its Department of Revenue or a qualified CPA.</p></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <aside class="toc-sidebar" aria-label="On this page">
+        <div class="toc-box">
+          <div class="toc-title">On this page</div>
+          <ul class="toc-list">
+            <li><a href="#gather">Step 1: Gather every channel</a></li>
+            <li><a href="#shopify">Step 2: Export Shopify orders</a></li>
+            <li><a href="#amazon">Step 3: Export Amazon orders</a></li>
+            <li><a href="#combine">Step 4: Combine and map columns</a></li>
+            <li><a href="#market">Step 5: Handle marketplace orders</a></li>
+            <li><a href="#window">Step 6: Choose the lookback</a></li>
+            <li><a href="#read">Step 7: Read the results</a></li>
+            <li><a href="#save">Step 8: Save the summary</a></li>
+            <li><a href="#mistakes">Common mistakes</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-cta">
+          <h3>Combine your channel CSVs</h3>
+          <p>Load Shopify, Amazon, Stripe, and WooCommerce exports and review each state.</p>
+          <a class="btn btn-primary" href="/">Open the free tool &rarr;</a>
+          <a class="btn btn-pro" href="https://whop.com/checkout/ch_mSbtpZpHU6i0o4C/" target="_blank" rel="noopener">Get the Audit Pro Pack ($29)</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-banner" aria-label="Open the Sales Tax Economic Nexus CSV Analyzer">
+      <div>
+        <h2>Check your Shopify and Amazon sales by state</h2>
+        <p>Drop in your order exports, map the columns, and see which states you crossed or are approaching. Everything runs in your browser.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/">Open the free Nexus Analyzer &rarr;</a>
+        <a class="btn btn-pro" href="https://whop.com/checkout/ch_mSbtpZpHU6i0o4C/" target="_blank" rel="noopener">Get the Audit Pro Pack ($29)</a>
+      </div>
+    </section>
+
+    <section class="related-section" aria-label="Related guides">
+      <h2>Keep reading</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/guides/sales-tax-economic-nexus-thresholds-by-state/">
+          <strong>Sales Tax Economic Nexus Thresholds by State: 50 States + DC</strong>
+          <span>Sales and transaction thresholds, measurement periods, and notes for all 50 states and DC, with the states that dropped their transaction tests.</span>
+        </a>
+        <a class="related-card" href="/">
+          <strong>Open the free Sales Tax Economic Nexus CSV Analyzer</strong>
+          <span>Drop in your Shopify and Amazon CSVs, map the columns, and see state-by-state nexus progress without uploading anything.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Sales Tax Economic Nexus CSV Analyzer</a>
+        <a href="/guides/">All Guides</a>
+        <a href="/guides/sales-tax-economic-nexus-thresholds-by-state/">Nexus Thresholds by State</a>
+        <a href="/guides/how-to-check-shopify-amazon-nexus-from-csv/">Shopify &amp; Amazon CSV Nexus Check</a>
+        <a href="https://whop.com/checkout/ch_mSbtpZpHU6i0o4C/" target="_blank" rel="noopener">Audit Pro Pack ($29) on Whop</a>
+      </div>
+      <p><strong>Privacy:</strong> Your order files and sales totals stay 100% in your browser and are never uploaded; page views use cookieless Cloudflare Web Analytics and Google Fonts.</p>
+      <p><strong>Informational only &mdash; not tax or legal advice:</strong> This guide is a general screening and record-keeping reference. It does not determine your tax obligations, register you, or file returns. State economic nexus thresholds, measurement periods, and marketplace rules change; verify each state with its Department of Revenue or a qualified CPA before registering, collecting, or deregistering.</p>
+      <p><strong>Independent:</strong> Mapline Ops is not affiliated with, endorsed by, or sponsored by Shopify, Amazon, Stripe, WooCommerce, Automattic, Etsy, Avalara, TaxJar, Vertex, or any state Department of Revenue. All product names are trademarks of their respective owners.</p>
+      <p>&copy; 2026 Mapline Ops</p>
+    </footer>
+  </main>
+</body>
+</html>
